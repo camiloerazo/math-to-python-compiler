@@ -1,0 +1,63 @@
+// --- Multiple semantic errors for testing ---
+
+
+var a;
+var a;   // same variable twice
+
+
+b = 10;  
+var b;
+
+
+var c;
+c = d + 5;
+
+
+var x;
+x = sin(hello);  
+
+
+func f(a) {
+    var temp;
+    temp = a + 1;
+    print(temp);
+}
+func f(a, b) {
+    print(a + b);
+}
+
+
+f(1, 2);     // the first f expects 1 argument
+f(3);        // the second f expects 2 arguments (same name test)
+
+
+result = g(5);
+
+
+func scopeTest() {
+    var inner = 42;
+    print(inner);
+}
+print(inner);   // 'inner' not visible here
+
+
+var y;
+y = deriv(x^2 + 3*x, z);   // z undeclared
+z = integral(a + y, w);    // w undeclared
+
+
+var total;
+sum = total + 10;  // total declared but uninitialized
+
+
+area = f(u, v);   // both undeclared
+
+
+func testLocal() {
+    t = 5;
+    var t;
+}
+
+
+print(k);
+
