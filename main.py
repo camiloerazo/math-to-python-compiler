@@ -37,7 +37,7 @@ def compile_file(input_file, output_file, verbose=False):
     # Step 2: Semantic Analysis
     print("Performing semantic analysis...")
     semantic_visitor = SemanticVisitor()
-    semantic_visitor.visit(tree)
+    semantic_visitor.visitProgram(tree)
     
     if semantic_visitor.errors:
         print("\nSemantic errors found:")

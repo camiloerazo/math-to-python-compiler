@@ -1,0 +1,28 @@
+// Este archivo contiene ejemplos de errores semánticos para probar el compilador
+
+// 1. Variable usada sin declarar
+var x = 5;
+y = x + z; // 'y' y 'z' no están declaradas
+
+// 2. Duplicidad de declaración
+var a = 1;
+var a = 2; // 'a' ya fue declarada
+
+// 3. Asignación a variable no declarada
+b = 10; // 'b' no está declarada
+
+// 4. Llamada a función no declarada
+result = f(3); // 'f' no está declarada
+
+// 5. Definición duplicada de función
+func suma(x) { return x; }
+func suma(y) { return y; } // 'suma' ya fue declarada
+
+// 6. Llamada a función con número incorrecto de argumentos
+func doble(x) { return x * 2; }
+res = doble(1, 2); // 'doble' espera 1 argumento
+
+// 7. Uso de variable en derivada/integral no declarada
+var m = 2;
+deriv(m, n); // 'n' no está declarada
+integral(m, p); // 'p' no está declarada

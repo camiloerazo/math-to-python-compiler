@@ -1,0 +1,9 @@
+var x = ;            // ERROR: expresión vacía
+var y = (3 + );      // ERROR: expresión incompleta
+
+func suma(a b) {     // ERROR: falta coma entre parámetros
+    var t = a *;     // ERROR: término faltante
+    return t         // ERROR: falta ';'
+}                    // La función queda mal formada
+
+print x;             // ERROR: print requiere paréntesis → print(expr);

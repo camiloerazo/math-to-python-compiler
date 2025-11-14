@@ -19,7 +19,7 @@ statement
 // ---------- DECLARATIONS ----------
 
 // Simple variable declaration: var x;
-// Later you could extend this to 'number x = 5;' or typed vars like 'real x;'
+
 declaration
     : 'var' ID ('=' expr)? ';'
     ;

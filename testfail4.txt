@@ -1,0 +1,7 @@
+var a = sin 30;             // ERROR: falta parentesis, debe ser sin(expr)
+var b = cos((3+2);          // ERROR: parentesis sin cerrar
+var c = deriv(x^2 x);       // ERROR: falta coma → deriv(expr, ID)
+var d = integral(x^3, );    // ERROR: falta ID del variable de integración
+var e = sqrt();             // ERROR: falta expresión dentro de la función
+var f = ln(3 + * 2);        // ERROR: operador sin término
+print(a, b);                // ERROR: print solo acepta print(expr)

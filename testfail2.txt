@@ -1,0 +1,9 @@
+var 1abc = 5;        // ERROR: identificador no puede empezar con número
+var _x = 3
+
+func calc(a, b) {    // ERROR: falta ';' en línea anterior rompe el parser
+    var result = a + b
+    return result;   // ERROR: falta ';' en la declaración anterior
+}
+
+print(result);;

@@ -24,7 +24,24 @@ class SemanticVisitor(MathLangVisitor):
     # -------------- Program --------------
     def visitProgram(self, ctx: MathLangParser.ProgramContext):
         for stmt in ctx.statement():
-            self.visit(stmt)
+            self.visitStatement(stmt)
+        return None
+
+    # -------------- Statement --------------
+    def visitStatement(self, ctx: MathLangParser.StatementContext):
+        # Route to the appropriate visit method based on statement type
+        if ctx.declaration():
+            return self.visitDeclaration(ctx.declaration())
+        elif ctx.assignment():
+            return self.visitAssignment(ctx.assignment())
+        elif ctx.function():
+            return self.visitFunction(ctx.function())
+        elif ctx.printStmt():
+            return self.visitPrintStmt(ctx.printStmt())
+        elif ctx.returnStmt():
+            return self.visitReturnStmt(ctx.returnStmt())
+        elif ctx.exprStmt():
+            return self.visitExprStmt(ctx.exprStmt())
         return None
 
     # -------------- Declarations --------------
@@ -34,7 +51,7 @@ class SemanticVisitor(MathLangVisitor):
             self.error(ctx, f"Variable '{var_name}' already declared.")
 
         if ctx.expr():
-            self.visit(ctx.expr())
+            self.visitExpr(ctx.expr())
         return None
 
     # -------------- Assignments --------------
@@ -43,28 +60,48 @@ class SemanticVisitor(MathLangVisitor):
         symbol = self.table.lookup(var_name)
         if symbol is None:
             self.error(ctx, f"Variable '{var_name}' not declared before assignment.")
-        self.visit(ctx.expr())
+        self.visitExpr(ctx.expr())
         return None
 
     # -------------- Expression Statement --------------
     def visitExprStmt(self, ctx: MathLangParser.ExprStmtContext):
-        self.visit(ctx.expr())
+        self.visitExpr(ctx.expr())
         return None
 
     # -------------- Expression Tree --------------
     def visitExpr(self, ctx: MathLangParser.ExprContext):
-        for child in ctx.getChildren():
-            self.visit(child)
+        # Check if this is a binary operation or just a term
+        if ctx.getChildCount() == 1:
+            # Single term
+            if ctx.term():
+                self.visitTerm(ctx.term())
+        else:
+            # Binary operation: expr op term
+            if ctx.expr():
+                self.visitExpr(ctx.expr())
+            if ctx.term():
+                self.visitTerm(ctx.term())
         return None
 
     def visitTerm(self, ctx: MathLangParser.TermContext):
-        for child in ctx.getChildren():
-            self.visit(child)
+        # Check if this is a binary operation or just a power
+        if ctx.getChildCount() == 1:
+            # Single power
+            if ctx.power():
+                self.visitPower(ctx.power())
+        else:
+            # Binary operation: term op power
+            if ctx.term():
+                self.visitTerm(ctx.term())
+            if ctx.power():
+                self.visitPower(ctx.power())
         return None
 
     def visitPower(self, ctx: MathLangParser.PowerContext):
-        for child in ctx.getChildren():
-            self.visit(child)
+        # Visit all factors (can be 1 or 2 for exponentiation)
+        factors = ctx.factor()
+        for factor in factors:
+            self.visitFactor(factor)
         return None
 
     def visitFactor(self, ctx: MathLangParser.FactorContext):
@@ -72,18 +109,19 @@ class SemanticVisitor(MathLangVisitor):
             return None
         elif ctx.ID():
             var_name = ctx.ID().getText()
-            if not self.table.lookup(var_name):
+            symbol = self.table.lookup(var_name)
+            if symbol is None:
                 self.error(ctx, f"Variable '{var_name}' not declared.")
         elif ctx.expr():
-            self.visit(ctx.expr())
+            self.visitExpr(ctx.expr())
         elif ctx.funcCall():
-            self.visit(ctx.funcCall())
+            self.visitFuncCall(ctx.funcCall())
         elif ctx.derivative():
-            self.visit(ctx.derivative())
+            self.visitDerivative(ctx.derivative())
         elif ctx.integral():
-            self.visit(ctx.integral())
+            self.visitIntegral(ctx.integral())
         elif ctx.commonFunc():
-            self.visit(ctx.commonFunc())
+            self.visitCommonFunc(ctx.commonFunc())
         return None
 
     # -------------- Function Declaration --------------
@@ -107,7 +145,7 @@ class SemanticVisitor(MathLangVisitor):
             self.table.insert(p, Symbol(p, kind="var"))
 
         for stmt in ctx.statement():
-            self.visit(stmt)
+            self.visitStatement(stmt)
 
         self.table.exit_scope()
         return None
@@ -130,7 +168,7 @@ class SemanticVisitor(MathLangVisitor):
             args = ctx.argList().expr()
             arg_count = len(args)
             for a in args:
-                self.visit(a)
+                self.visitExpr(a)
 
         expected_arity = func_symbol.info.get("arity", 0)
         if arg_count != expected_arity:
@@ -140,33 +178,39 @@ class SemanticVisitor(MathLangVisitor):
             )
         return None
 
-    # -------------- Print Statement -------------- 
+    # -------------- Print Statement --------------
     def visitPrintStmt(self, ctx: MathLangParser.PrintStmtContext):
-        self.visit(ctx.expr())
+        self.visitExpr(ctx.expr())
         return None
 
-    # -------------- Return Statement -------------- 
+    # -------------- Return Statement --------------
     def visitReturnStmt(self, ctx: MathLangParser.ReturnStmtContext):
         if ctx.expr():
-            self.visit(ctx.expr())
+            self.visitExpr(ctx.expr())
         return None
 
     # -------------- Derivative / Integral --------------
     def visitDerivative(self, ctx: MathLangParser.DerivativeContext):
-        self.visit(ctx.expr())
+        self.visitExpr(ctx.expr())
         var_name = ctx.ID().getText()
-        if not self.table.lookup(var_name):
-            self.warn(ctx, f"Variable '{var_name}' used in derivative not declared.")
+        symbol = self.table.lookup(var_name)
+        if symbol is None:
+            self.error(ctx, f"Variable '{var_name}' used in derivative not declared.")
+        elif symbol.kind != "var":
+            self.error(ctx, f"'{var_name}' is not a variable (cannot be used in derivative).")
         return None
 
     def visitIntegral(self, ctx: MathLangParser.IntegralContext):
-        self.visit(ctx.expr())
+        self.visitExpr(ctx.expr())
         var_name = ctx.ID().getText()
-        if not self.table.lookup(var_name):
-            self.warn(ctx, f"Variable '{var_name}' used in integral not declared.")
+        symbol = self.table.lookup(var_name)
+        if symbol is None:
+            self.error(ctx, f"Variable '{var_name}' used in integral not declared.")
+        elif symbol.kind != "var":
+            self.error(ctx, f"'{var_name}' is not a variable (cannot be used in integral).")
         return None
 
     # -------------- Common Math Functions --------------
     def visitCommonFunc(self, ctx: MathLangParser.CommonFuncContext):
-        self.visit(ctx.expr())
+        self.visitExpr(ctx.expr())
         return None
