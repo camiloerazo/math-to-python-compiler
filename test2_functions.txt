@@ -1,0 +1,14 @@
+// Function test
+func double(n) {
+    var result;
+    result = n * 2;
+    return result;
+}
+
+var x;
+x = 5;
+
+var doubled;
+doubled = double(x);
+print(doubled);
+

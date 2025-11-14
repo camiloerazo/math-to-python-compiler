@@ -1,0 +1,16 @@
+// Math functions test
+var angle;
+angle = 3.14159 / 2;
+
+var sinVal;
+sinVal = sin(angle);
+print(sinVal);
+
+var sqrtVal;
+sqrtVal = sqrt(16);
+print(sqrtVal);
+
+var absVal;
+absVal = abs(0 - 10);
+print(absVal);
+

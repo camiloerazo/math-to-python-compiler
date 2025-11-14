@@ -11,6 +11,7 @@ statement
     | assignment
     | function
     | printStmt
+    | returnStmt
     | exprStmt
     ;
 
@@ -82,6 +83,10 @@ argList
 
 printStmt
     : 'print' '(' expr ')' ';'
+    ;
+
+returnStmt
+    : 'return' expr? ';'
     ;
 
 

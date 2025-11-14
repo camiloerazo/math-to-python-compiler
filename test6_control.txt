@@ -1,0 +1,32 @@
+// Multiple operations test
+var a;
+a = 1;
+
+var b;
+b = 2;
+
+var c;
+c = 3;
+
+var sum;
+sum = a + b + c;
+print(sum);
+
+var product;
+product = a * b * c;
+print(product);
+
+var power;
+power = 2 ^ 3;
+print(power);
+
+func calculate(x, y) {
+    var result;
+    result = x * y + x - y;
+    return result;
+}
+
+var calcResult;
+calcResult = calculate(5, 3);
+print(calcResult);
+

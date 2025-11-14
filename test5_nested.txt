@@ -1,0 +1,16 @@
+// Nested function calls test
+func add(a, b) {
+    return a + b;
+}
+
+func multiply(x, y) {
+    return x * y;
+}
+
+var result;
+result = add(multiply(3, 4), multiply(2, 5));
+print(result);
+
+result = add(10, multiply(2, 3));
+print(result);
+

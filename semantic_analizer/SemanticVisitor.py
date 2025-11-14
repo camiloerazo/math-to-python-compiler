@@ -140,9 +140,15 @@ class SemanticVisitor(MathLangVisitor):
             )
         return None
 
-    # -------------- Print Statement --------------
+    # -------------- Print Statement -------------- 
     def visitPrintStmt(self, ctx: MathLangParser.PrintStmtContext):
         self.visit(ctx.expr())
+        return None
+
+    # -------------- Return Statement -------------- 
+    def visitReturnStmt(self, ctx: MathLangParser.ReturnStmtContext):
+        if ctx.expr():
+            self.visit(ctx.expr())
         return None
 
     # -------------- Derivative / Integral --------------

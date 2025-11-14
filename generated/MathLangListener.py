@@ -134,6 +134,15 @@ class MathLangListener(ParseTreeListener):
         pass
 
 
+    # Enter a parse tree produced by MathLangParser#returnStmt.
+    def enterReturnStmt(self, ctx:MathLangParser.ReturnStmtContext):
+        pass
+
+    # Exit a parse tree produced by MathLangParser#returnStmt.
+    def exitReturnStmt(self, ctx:MathLangParser.ReturnStmtContext):
+        pass
+
+
     # Enter a parse tree produced by MathLangParser#derivative.
     def enterDerivative(self, ctx:MathLangParser.DerivativeContext):
         pass

@@ -1,0 +1,305 @@
+// ============================================
+// Comprehensive Test File for MathLang
+// Tests all features of the grammar
+// ============================================
+
+// ---------- 1. VARIABLE DECLARATIONS ----------
+var a;                    // Declaration without initialization
+var b = 10;               // Declaration with initialization
+var c = 3.14;             // Declaration with float
+var x;
+var y;
+var z;
+var result;
+var temp;
+
+// ---------- 2. ASSIGNMENTS ----------
+a = 5;
+x = 10;
+y = 20;
+z = 30;
+
+// ---------- 3. ARITHMETIC OPERATIONS ----------
+// Addition
+result = a + b;
+print(result);
+
+// Subtraction
+result = y - x;
+print(result);
+
+// Multiplication
+result = x * y;
+print(result);
+
+// Division
+result = y / x;
+print(result);
+
+// Exponentiation
+result = 2 ^ 3;
+print(result);
+result = x ^ 2;
+print(result);
+
+// Complex expressions
+result = a + b * c;
+print(result);
+result = (a + b) * c;
+print(result);
+result = x * y - z / 2;
+print(result);
+
+// ---------- 4. MATH FUNCTIONS ----------
+// Sine
+var sinResult;
+sinResult = sin(3.14159 / 2);
+print(sinResult);
+
+// Cosine
+var cosResult;
+cosResult = cos(0);
+print(cosResult);
+
+// Tangent
+var tanResult;
+tanResult = tan(3.14159 / 4);
+print(tanResult);
+
+// Logarithm (base 10)
+var logResult;
+logResult = log(100);
+print(logResult);
+
+// Natural logarithm
+var lnResult;
+lnResult = ln(2.71828);
+print(lnResult);
+
+// Square root
+var sqrtResult;
+sqrtResult = sqrt(16);
+print(sqrtResult);
+
+// Absolute value
+var absResult;
+absResult = abs(0 - 5);
+print(absResult);
+
+// Math functions with expressions
+result = sin(x + y);
+print(result);
+result = sqrt(x * x + y * y);
+print(result);
+
+// ---------- 5. DERIVATIVES ----------
+// Using 'deriv' keyword
+var derivResult1;
+derivResult1 = deriv(x^2, x);
+print(derivResult1);
+
+var derivResult2;
+derivResult2 = deriv(x^2 + 3*x + 5, x);
+print(derivResult2);
+
+// Using 'd/d' syntax
+var derivResult3;
+derivResult3 = d/d(x^3, x);
+print(derivResult3);
+
+// Derivative with complex expression
+var derivResult4;
+derivResult4 = deriv(sin(x) * cos(x), x);
+print(derivResult4);
+
+// ---------- 6. INTEGRALS ----------
+// Using 'integral' keyword
+var integralResult1;
+integralResult1 = integral(x^2, x);
+print(integralResult1);
+
+var integralResult2;
+integralResult2 = integral(x^2 + 2*x + 1, x);
+print(integralResult2);
+
+// Using '∫' symbol
+var integralResult3;
+integralResult3 = ∫(x^3, x);
+print(integralResult3);
+
+// Integral with complex expression
+var integralResult4;
+integralResult4 = integral(sin(x) + cos(x), x);
+print(integralResult4);
+
+// ---------- 7. FUNCTIONS ----------
+// Function with no parameters
+func greet() {
+    print(42);
+}
+
+// Function with one parameter
+func square(n) {
+    var sq;
+    sq = n * n;
+    return sq;
+}
+
+// Function with multiple parameters
+func add(a, b) {
+    var sum;
+    sum = a + b;
+    return sum;
+}
+
+func multiply(x, y) {
+    var product;
+    product = x * y;
+    return product;
+}
+
+func power(base, exp) {
+    var result;
+    result = base ^ exp;
+    return result;
+}
+
+// Function with three parameters
+func calculate(a, b, c) {
+    var result;
+    result = a * b + c;
+    return result;
+}
+
+// Function using math functions
+func computeDistance(x1, y1, x2, y2) {
+    var dx;
+    var dy;
+    var distance;
+    dx = x2 - x1;
+    dy = y2 - y1;
+    distance = sqrt(dx * dx + dy * dy);
+    return distance;
+}
+
+// ---------- 8. FUNCTION CALLS ----------
+// Call function with no arguments
+greet();
+
+// Call function with one argument
+square(5);
+square(10);
+
+// Call function with two arguments
+add(3, 4);
+multiply(6, 7);
+power(2, 8);
+
+// Call function with three arguments
+calculate(2, 3, 4);
+
+// Call function with four arguments
+computeDistance(0, 0, 3, 4);
+
+// Function calls in expressions
+var funcResult;
+funcResult = add(1, 2);
+result = square(3) + square(4);
+
+// ---------- 9. NESTED EXPRESSIONS ----------
+// Complex nested expressions
+result = sin(cos(tan(0.5)));
+print(result);
+
+result = sqrt(log(100) + ln(2.71828));
+print(result);
+
+result = abs(sin(x) - cos(y));
+print(result);
+
+// Nested function calls
+var nestedResult;
+nestedResult = add(multiply(2, 3), square(4));
+print(nestedResult);
+
+// ---------- 10. EXPRESSION STATEMENTS ----------
+// Expression statements (evaluated but result not stored)
+x + y;
+square(5);
+sin(1.57);
+add(10, 20);
+
+// ---------- 11. COMPLEX COMBINATIONS ----------
+// Combining everything
+var complexResult;
+complexResult = sin(x) * cos(y) + sqrt(z) - abs(0 - 5);
+print(complexResult);
+
+result = (x + y) ^ 2 - (x - y) ^ 2;
+print(result);
+
+result = log(sqrt(x * x + y * y));
+print(result);
+
+// Derivative of a complex expression
+var complexDeriv;
+complexDeriv = deriv(sin(x) * x^2 + cos(x), x);
+print(complexDeriv);
+
+// Integral of a complex expression
+var complexIntegral;
+complexIntegral = integral(x^2 * sin(x), x);
+print(complexIntegral);
+
+// Function call with math functions as arguments
+result = add(sin(0), cos(0));
+print(result);
+
+result = multiply(sqrt(16), abs(0 - 4));
+print(result);
+
+// ---------- 12. EDGE CASES ----------
+// Very large numbers
+var bigNum;
+bigNum = 1000000;
+print(bigNum);
+
+// Very small numbers (decimals)
+var smallNum;
+smallNum = 0.0001;
+print(smallNum);
+
+// Negative numbers (using subtraction)
+var negNum;
+negNum = 0 - 42;
+print(negNum);
+
+// Zero
+var zero;
+zero = 0;
+print(zero);
+
+// Expression with all operators
+var allOps;
+allOps = 1 + 2 * 3 / 4 - 5 ^ 2;
+print(allOps);
+
+// Parentheses precedence
+result = (1 + 2) * (3 + 4);
+print(result);
+
+result = 1 + 2 * 3 + 4;
+print(result);
+
+result = (1 + 2) * 3 + 4;
+print(result);
+
+// ---------- 13. FINAL COMPREHENSIVE TEST ----------
+print(42);
+print(x);
+print(x + y);
+print(sin(1.57));
+print(sqrt(25));
+print(add(5, 3));
+print(deriv(x^2, x));
+print(integral(x^3, x));

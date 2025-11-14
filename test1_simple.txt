@@ -1,0 +1,14 @@
+// Simple arithmetic test
+var a;
+a = 5;
+
+var b;
+b = 10;
+
+var result;
+result = a + b;
+print(result);
+
+result = a * b;
+print(result);
+

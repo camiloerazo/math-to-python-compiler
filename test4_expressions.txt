@@ -1,0 +1,17 @@
+// Complex expressions test
+var x;
+x = 10;
+
+var y;
+y = 5;
+
+var result;
+result = (x + y) * 2;
+print(result);
+
+result = x ^ 2 + y ^ 2;
+print(result);
+
+result = x * y - x / y;
+print(result);
+

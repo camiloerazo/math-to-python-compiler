@@ -79,6 +79,11 @@ class MathLangVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by MathLangParser#returnStmt.
+    def visitReturnStmt(self, ctx:MathLangParser.ReturnStmtContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by MathLangParser#derivative.
     def visitDerivative(self, ctx:MathLangParser.DerivativeContext):
         return self.visitChildren(ctx)
